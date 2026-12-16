@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block body %}
+    <section class="sheet">
+        <h1>{{ title }}</h1>
+        <p>{{ intro }}</p>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+            {% if form.errors %}<div role="alert" class="errorlist">Check the fields below.</div>{% endif %}
+            {{ form.as_div }}<button>{{ submit|default:title }}</button></form></section>{% endblock %}

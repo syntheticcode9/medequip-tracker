@@ -1,0 +1,24 @@
+<section>
+  {% for row in rows %}
+    <div class="entry">
+      {% for label,value,url in row %}
+        <div {% if value == "Critical" or "Overdue" in value %}class="urgent"{% elif value == "High" or value == "Due today" %}class="warning"{% endif %}>
+          <small>{{ label }}</small>
+          {% if url %}
+            <a href="{{ url }}">{{ value }}</a>
+          {% else %}
+            {{ value|default_if_none:"—" }}
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  {% empty %}
+    <p>{{ empty|default:"No records yet." }}</p>
+  {% endfor %}
+</section>
+{% if records.has_previous %}
+  <a class="action" href="?{{ filters_query }}&amp;page={{ records.previous_page_number }}">Previous</a>
+{% endif %}
+{% if records.has_next %}
+  <a class="action" href="?{{ filters_query }}&amp;page={{ records.next_page_number }}">Next</a>
+{% endif %}

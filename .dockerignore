@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+*.dump
+*.log
+*.pyc
+__pycache__/
+.venv/
+public/
+.pytest_cache/
+.ruff_cache/
+.coverage
+backups/
+.DS_Store
+.git
+docs/
+.github/

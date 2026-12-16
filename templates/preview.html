@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}<h1>{{ title }}</h1><p>{{ job.filename }} · {{ job.total }} rows</p>
+{% if job.errors %}<div role="alert" class="errorlist">{% for n,e in job.errors %}<p>Row {{ n }} · {{ e }}</p>{% endfor %}</div><a href="?errors=1">Download errors</a> · <a href="/imports/">Upload corrected file</a>
+{% elif job.saved %}Saved {{ job.saved }} records.{% else %}<form method="post">{% csrf_token %}<button>Confirm import of {{ job.total }} records</button></form>{% endif %}
+<div class="table-responsive"><table class="table"><thead><tr>{% for h in headers %}<th>{{ h }}</th>{% endfor %}</tr></thead><tbody>{% for row in job.payload %}<tr>{% for v in row %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>{% endblock %}

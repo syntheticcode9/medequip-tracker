@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block body %}
+    <div class="heading"><div><small>{{ user.get_role_display }}{% if not user.manager %} · {{ user.department }}{% endif %}</small><h1>Equipment overview</h1></div>
+        <div><a class="action" href="/devices/">Report fault</a> {% if user.manager %}<a class="action secondary" href="/devices/add/">+ Add equipment</a>{% endif %}</div></div>
+    <div class="cards">{% for label,n,link in cards %}<a href="{{ link }}"><small>{{ label }}</small><strong>{{ n }}</strong></a>{% endfor %}</div>
+    <div class="heading">
+        <h2>Open tickets</h2>
+        <a href="/tickets/">All tickets →</a>
+    </div>
+    {% include "rows.html" with empty="No active breakdowns." %}
+    {% if user.manager %}<div class="heading"><h2>Due within 30 days & overdue</h2><a href="/reminders/">Reminders ({{ unread }})</a></div>
+    {% include "rows.html" with rows=upcoming empty="No activities due in the next 30 days." %}
+{% endif %}
+<div class="charts"><section><h2>Equipment status</h2>{% for label,n in stats.items %}<label>{{ label }} · {{ n }}<progress value="{{ n }}" max="{{ cards.0.1 }}"></progress></label>{% empty %}No active equipment.{% endfor %}</section>
+    <section><h2>Faults by week</h2>{% for start,n in weekly %}<label>{{ start|date:"d M" }} · {{ n }}<progress value="{{ n }}" max="{{ peak }}"></progress></label>{% endfor %}</section></div>
+<p>Lifetime downtime across active equipment · {{ hours }} h</p>{% endblock %}

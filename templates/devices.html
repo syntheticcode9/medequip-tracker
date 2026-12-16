@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block body %}<h1>Equipment</h1>
+{% if user.manager %}<a class="action" href="/devices/add/">+ Add equipment</a>{% endif %}
+<form class="filters"
+      hx-get="/devices/"
+      hx-target="#results"
+      hx-trigger="submit, input changed delay:350ms, change from:select"
+      hx-sync="this:replace">
+    <label>
+        Search<input name="q"
+                     type="search"
+                     value="{{ request.GET.q }}"
+                     placeholder="ID, name, room or serial">
+    </label>
+    <label>Department<select name="department__name"><option value="">All available</option>{% for dept in depts %}<option {% if request.GET.department__name == dept.name %}selected{% endif %}>{{ dept }}</option>{% endfor %}</select></label>
+    <label>Status<select name="status"><option value="">All statuses</option>{% for key,label in statuses %}<option {% if request.GET.status == key %}selected{% endif %}>{{ key }}</option>{% endfor %}</select></label><button>Search</button></form>
+<div id="results" aria-live="polite">{% include "rows.html" %}</div>
+{% endblock %}

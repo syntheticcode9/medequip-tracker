@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}<h1>{{ t }}</h1>
+{% include "rows.html" %}<p>Reported by {{ t.reporter }} on {{ t.opened }} · Ticket downtime {{ ticket_hours }} h · Lifetime equipment downtime {{ hours }} h</p>
+<p>{{ t.description }}</p>
+<h2>Activity</h2>{% for n in t.notes.all %}<section><strong>{{ n.state }}</strong> · {{ n.author }} · {{ n.at }}<p>{{ n.text }}</p></section>{% empty %}<p>No repair notes yet.</p>{% endfor %}
+{% if form %}<section class="sheet"><h2>Update ticket</h2><form method="post">{% csrf_token %}{{ form.as_div }}<button>Save update</button></form></section>{% endif %}{% endblock %}

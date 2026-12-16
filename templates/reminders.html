@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block body %}<h1>{{ title }}</h1>{% include "rows.html" %}{% if rows %}<form method="post">{% csrf_token %}<button>Mark all as read</button></form>{% endif %}{% endblock %}

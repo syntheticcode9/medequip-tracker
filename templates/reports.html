@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}<h1>{{ title }}</h1><p>{% now "d/m/Y H:i" %} · {{ filters.department|default:"All departments" }} · {{ filters.equipment|default:"All equipment" }}{% if filters.overdue %} · Overdue filter for schedules{% endif %}</p>
+<form class="filters">
+    {{ form.as_div }}<button>Apply filters</button><button name="csv" value="1">Export CSV</button><button type="button" data-print>Print</button>
+</form>
+<div class="table-responsive"
+     tabindex="0"
+     role="region"
+     aria-label="Report"><table class="table"><thead><tr>{% for h in headers %}<th>{{ h }}</th>{% endfor %}</tr></thead><tbody>{% for row in rows %}<tr>{% for v in row %}<td>{{ v }}</td>{% endfor %}</tr>{% empty %}<tr><td colspan="6">No matching records.</td></tr>{% endfor %}</tbody></table></div>{% endblock %}

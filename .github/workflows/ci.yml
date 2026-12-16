@@ -1,0 +1,55 @@
+name: Verify
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  application:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16.11-alpine
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+          POSTGRES_DB: tracker
+        ports: ["127.0.0.1:5432:5432"]
+        options: --health-cmd="pg_isready -U postgres" --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      DB_HOST: 127.0.0.1
+      DB_USER: postgres
+      PYTHONPATH: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: echo "SECRET_KEY=$(openssl rand -hex 48)" >> "$GITHUB_ENV"
+      - run: pip install -r requirements-dev.txt
+      - run: |
+          ruff check .
+          ruff format --check .
+          python manage.py makemigrations --check --dry-run
+          python manage.py migrate
+          python manage.py collectstatic --noinput
+          PUBLIC_URL=https://tracker.example.invalid python manage.py check --deploy
+          pytest -q
+      - run: |
+          python manage.py demo
+          python manage.py remind
+          python manage.py runserver 127.0.0.1:8000 --noreload &
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8000/health/
+          DISPOSABLE_DEMO=yes CHROMIUM=$(which google-chrome) python scripts/browser.py
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: NONINTERACTIVE=1 sh scripts/setup.sh
+      - run: |
+          curl -fsS http://localhost:8000/health/
+          docker compose exec -T web python manage.py demo
+          file=$(sh scripts/backup.sh)
+          CONFIRM_RESTORE=tracker sh scripts/restore.sh "$file"
+          docker compose exec -T web python manage.py shell -c 'from tracker.models import Device; assert Device.objects.count()==12'
+      - if: always()
+        run: docker compose down -v

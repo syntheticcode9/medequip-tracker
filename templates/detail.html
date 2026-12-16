@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block body %}<h1>{{ d }}</h1>
+<p>{{ d.department }} / {{ d.location }} · <strong>{{ d.status }}</strong></p>
+{% if d.status != "Retired" %}<a class="action" href="/fault/{{ d.token }}/">Report fault</a>
+{% if user.manager %}<a class="action" href="edit/">Edit equipment</a>{% endif %}{% endif %}
+<section class="entry">
+    <div><small>Type</small>{{ d.kind }}</div>
+    <div><small>Model</small>{{ d.model|default:"—" }}</div>
+    <div><small>Serial</small>{{ d.serial|default:"—" }}</div>
+    <div><small>Vendor</small>{{ d.vendor }}</div>
+</section>
+{% if user.manager %}<a class="action" href="label/">Print QR label</a> <a class="action"
+                                                                           href="/reports/?report=history&amp;equipment={{ d.pk }}">Print history</a>{% endif %}
+{% if user.manager and d.status != "Retired" %}<a class="action" href="plan/">Schedule activity</a>{% for p in d.plans.all %}<p><a href="{{ p.get_absolute_url }}">{{ p.get_kind_display }} · {{ p.due|date:"d/m/Y" }}</a></p>{% endfor %}{% endif %}
+{% if user.manager %}{% if d.status == "Operational" or d.status == "Maintenance" %}<form method="post" action="maintenance/">{% csrf_token %}{% if d.status == "Operational" %}<button name="status" value="Maintenance">Mark under maintenance</button>{% else %}<button name="status" value="Operational">Mark operational</button>{% endif %}</form>{% endif %}{% endif %}
+<h2>Breakdown history</h2>{% for t in d.tickets.all %}<p><a href="{{ t.get_absolute_url }}">{{ t }} · {{ t.problem }} · {{ t.state }}</a></p>{% empty %}<p>No faults reported.</p>{% endfor %}
+{% if user.administrator and d.status != "Retired" %}<details><summary>Retire equipment</summary><p>This permanently removes the device from active service.</p><form method="post" action="retire/">{% csrf_token %}<button>Confirm retirement</button></form></details>{% endif %}{% endblock %}

@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block body %}<h1>{{ title }}</h1><a href="?template=1">Download CSV template</a>
+<section class="sheet"><p>Use an existing department code and vendor name. Model and serial may be blank. Keep IDs as text. One sheet, up to 500 rows and 2 MB. Use UTF-8 for CSV.</p><form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_div }}<button>Check file</button></form></section>
+<h2>Your recent imports</h2>{% for job in jobs %}<p><a href="{{ job.pk }}/">{{ job.filename }} · {{ job.created }}</a> · {{ job.saved }} of {{ job.total }} saved</p>{% empty %}No previous uploads.{% endfor %}{% endblock %}

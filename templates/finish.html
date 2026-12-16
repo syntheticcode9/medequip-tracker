@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}<h1>{{ p }}</h1><p>Due {{ p.due|date:"d/m/Y" }} · {{ p.engineer }} · {% if p.interval %}Every {{ p.interval }} days{% else %}{{ p.vendor }} · {{ p.contract_type }} · Starts {{ p.starts }}{% endif %}</p>
+<a class="action" href="edit/">Edit schedule</a>
+<section class="sheet"><h2>Record completion</h2><form method="post">{% csrf_token %}{{ form.as_div }}<button>Record completion</button></form></section>
+<h2>History</h2>{% for c in p.records.all %}<section>{{ c.completed }} · {{ c.author }}<p>{{ c.findings }} · {{ c.action }}</p>Next due {{ c.next_due }}</section>{% empty %}<p>No completions yet.</p>{% endfor %}{% endblock %}
