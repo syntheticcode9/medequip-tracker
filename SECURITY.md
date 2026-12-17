@@ -15,4 +15,6 @@ The application records changes through Django model saves. Direct SQL, bulk upd
 
 ## Reporting a vulnerability
 
-Notify the operator or maintainer privately through an approved security channel. Include affected version, impact and a minimal demonstration with synthetic records. Never post private data, tokens, credentials or vulnerability details in a public issue.
+Report vulnerabilities privately through GitHub: open the **Security** tab of this repository and choose **Report a vulnerability**. If you run a deployment, also notify your operator through an approved security channel.
+
+Include the affected version, the impact and a minimal demonstration with synthetic records. Never post private data, tokens, credentials or vulnerability details in a public issue.
