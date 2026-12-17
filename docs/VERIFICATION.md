@@ -22,6 +22,7 @@ Review fixes included restoring the prior maintenance state after breakdowns, pr
 
 ## Checks still required
 
-Docker and an engine were unavailable. Container builds, image availability, Nginx behaviour, Compose networking, setup and recovery wrapper execution and scheduler lifecycle have not been verified end to end. The included GitHub Actions jobs have not run here. No repository was published. No live SMTP, external TLS endpoint, physical phone camera or printer was used. There was no independent security assessment, load test, formal accessibility certification, hospital acceptance test or regulatory assessment. Validate these in staging before operational use.
+The GitHub Actions workflow passed on the published repository (run #1, commit 6423898). It covers lint, tests, migrations, deployment checks, a browser test, Docker Compose setup, the health endpoint, and backup and restore with demo data.
 
-A first Python ZIP extraction removed executable permissions and triggered a Ruff warning for the manage.py shebang. The entry point now uses explicit Python invocation, and CI calls the shell scripts with sh. The archive was repacked and checked again.
+Scheduler lifecycle and detailed Nginx behaviour have not been verified end to end. No live SMTP, external TLS endpoint, physical phone camera or printer was used. There was no independent security assessment, load test, formal accessibility certification, hospital acceptance test or regulatory assessment. Validate these in staging before operational use.
+
