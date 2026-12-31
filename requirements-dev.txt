@@ -4,7 +4,7 @@ iniconfig==2.3.1
 playwright==1.66.0
 pluggy==1.7.0
 pyee==13.0.1
-Pygments==2.21.0
+Pygments==2.21.1
 pytest==9.2.0
 pytest-django==4.14.0
 ruff==0.17.7
